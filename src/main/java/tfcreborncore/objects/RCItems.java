@@ -24,6 +24,7 @@ import com.google.common.collect.ImmutableList;
 import tfcreborncore.Tags;
 import tfcreborncore.objects.items.ItemRC;
 import tfcreborncore.objects.items.ItemRCAnyMetal;
+import tfcreborncore.objects.items.ItemRCHealingAxe;
 import tfcreborncore.objects.items.ItemRCLumber;
 import tfcreborncore.objects.items.ItemRCMetal;
 import tfcreborncore.objects.items.ItemRCOre;
@@ -47,6 +48,8 @@ public class RCItems {
     private static ImmutableList<Item> allWoodItems;
     private static ImmutableList<Item> allAnyMetalItems;
 
+    private static ItemRCHealingAxe ItemHealingAxe;
+
     public static void registerItems(RegistryEvent.Register<Item> event) {
         registerOreItems(event);
         registerMetalItems(event);
@@ -55,6 +58,7 @@ public class RCItems {
         registerRegularItems(event);
         registerLumberWoodItems(event);
         registerAnyMetalItems(event);
+        registerToolItem(event);
     }
 
     public static void registerItemColors(final ColorHandlerEvent.Item event) {
@@ -265,6 +269,12 @@ public class RCItems {
         list.add(metalType);
     }
 
+    private static void registerToolItem(RegistryEvent.Register<Item> event) {
+        ItemHealingAxe = new ItemRCHealingAxe();
+
+        event.getRegistry().register(ItemHealingAxe);
+    }
+
     private static void registerOreItemColor(final ColorHandlerEvent.Item event) {
         ImmutableList<Item> oreItems = getAllOreItems();
         if (oreItems == null || oreItems.isEmpty()) return;
@@ -421,6 +431,10 @@ public class RCItems {
                     new ResourceLocation(Tags.MODID, "metal/" + metalItem.getType().name().toLowerCase()),
                     "inventory"));
         }
+
+        // Healing Axe Model
+        ModelLoader.setCustomModelResourceLocation(ItemHealingAxe, 0,
+                new ModelResourceLocation(new ResourceLocation(Tags.MODID, "tools/healing_axe"), "inventory"));
     }
 
     public static ImmutableList<Item> getAllOreItems() {

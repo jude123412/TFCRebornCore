@@ -118,6 +118,9 @@ item.tfcreborncore.regular.engine_core.name=Engine Core
 item.tfcreborncore.regular.slag.name=Slag
 item.tfcreborncore.regular.rich_slag.name=Rich Slag
 
+# New Tools
+item.tfcreborncore.tool.healing_axe.name=Healing Axe
+
 # New Heating Values
 tfc.enum.extendedheat.warming=Warming
 tfc.enum.extendedheat.hot=Hot

@@ -5,6 +5,27 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
     id("org.spongepowered.mixin") version "0.7.+"
+    id 'com.diffplug.spotless' version '6.25.0'
+}
+
+// Spotless
+spotless {
+    java {
+        importOrder()
+        removeUnusedImports()
+
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+// Mixins
+mixin {
+    add sourceSets.main, "tfcreborn.refmap.json"
+    config "tfcreborn.mixins.json"
+
+    debug.verbose = true
+    debug.export = true
 }
 
 version = mod_version
@@ -138,7 +159,9 @@ dependencies {
     runtimeOnly(fg.deobf("curse.maven:jade-324717:${jade_version}"))
     // Dependency with TFC
     implementation fg.deobf("curse.maven:terrafirmacraft-302973:${tfc_version}")
-   // implementation "curse.maven:tfc-302973:${tfc_version}"
+    // implementation "curse.maven:tfc-302973:${tfc_version}"
+    // AFC
+    runtimeOnly(fg.deobf("curse.maven:arborfirmacraft-877545:${afc_version}"))
 
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html

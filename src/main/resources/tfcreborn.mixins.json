@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.tfcreborn.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "TFCLeaveDecayLoot"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

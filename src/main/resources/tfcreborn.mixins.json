@@ -5,6 +5,8 @@
   "refmap": "tfcreborn.refmap.json",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "TFCIngotPileSound",
+    "TFCIngotPlaceSound",
     "TFCLeaveDecayLoot"
   ],
   "injectors": {

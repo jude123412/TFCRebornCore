@@ -4,10 +4,12 @@
   "package": "com.tfcreborn.mixin",
   "refmap": "tfcreborn.refmap.json",
   "compatibilityLevel": "JAVA_17",
+  "plugin": "com.tfcreborn.mixin.TFCRebornMixinPlugin",
   "mixins": [
-    "TFCIngotPileSound",
-    "TFCIngotPlaceSound",
-    "TFCLeaveDecayLoot"
+    "common.terrafirmacraft.TFCIngotPileSound",
+    "common.terrafirmacraft.TFCIngotPlaceSound",
+    "common.terrafirmacraft.TFCLeaveDecayLoot",
+    "common.botania.EndoFrameBlockEntityTFC"
   ],
   "injectors": {
     "defaultRequire": 1

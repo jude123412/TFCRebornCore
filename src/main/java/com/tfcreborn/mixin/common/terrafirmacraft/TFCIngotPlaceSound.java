@@ -1,4 +1,4 @@
-package com.tfcreborn.mixin;
+package com.tfcreborn.mixin.common.terrafirmacraft;
 
 import net.dries007.tfc.common.blocks.devices.IngotPileBlock;
 import net.dries007.tfc.util.BlockItemPlacement;

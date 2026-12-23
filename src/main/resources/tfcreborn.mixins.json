@@ -6,10 +6,11 @@
   "compatibilityLevel": "JAVA_17",
   "plugin": "com.tfcreborn.mixin.TFCRebornMixinPlugin",
   "mixins": [
+    "common.botania.EndoFrameBlockEntityTFC",
+    "common.minecraft.NaturalSpawnerMixin",
     "common.terrafirmacraft.TFCIngotPileSound",
     "common.terrafirmacraft.TFCIngotPlaceSound",
-    "common.terrafirmacraft.TFCLeaveDecayLoot",
-    "common.botania.EndoFrameBlockEntityTFC"
+    "common.terrafirmacraft.TFCLeaveDecayLoot"
   ],
   "injectors": {
     "defaultRequire": 1

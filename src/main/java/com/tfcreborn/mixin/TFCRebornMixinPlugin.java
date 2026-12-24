@@ -24,6 +24,10 @@ public class TFCRebornMixinPlugin implements IMixinConfigPlugin {
             return Mods.BOTANIA.isLoaded();
         }
 
+        if (mixinClassName.endsWith("CokeOvenLogicMixin") || mixinClassName.endsWith("CokeOvenRecipeCategoryMixin")) {
+            return Mods.IMMERSIVE_ENGINEERING.isLoaded() && Mods.RAILCRAFT_REBORN.isLoaded();
+        }
+
         return true;
     }
 

@@ -4,7 +4,9 @@ import net.minecraftforge.fml.loading.FMLLoader;
 
 public enum Mods {
 
-    BOTANIA("botania");
+    BOTANIA("botania"),
+    IMMERSIVE_ENGINEERING("immersiveengineering"),
+    RAILCRAFT_REBORN("railcraft");
 
     private final String modId;
 

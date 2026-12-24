@@ -175,7 +175,7 @@ dependencies {
     // Curios API
     runtimeOnly(fg.deobf("curse.maven:curios_api-309927:${curios_version}"))
 
-    // Curios API
+    // Immersive Engineering
     compileOnly(fg.deobf("curse.maven:immersive_engineering-231951:${ie_version}"))
 
 

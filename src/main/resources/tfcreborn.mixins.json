@@ -7,8 +7,6 @@
   "plugin": "com.tfcreborn.mixin.TFCRebornMixinPlugin",
   "mixins": [
     "common.botania.EndoFrameBlockEntityTFC",
-    "common.ie.CokeOvenLogicMixin",
-    "common.ie.CokeOvenRecipeCategoryMixin",
     "common.immersiveengineering.CokeOvenLogicMixin",
     "common.immersiveengineering.CokeOvenRecipeCategoryMixin",
     "common.minecraft.NaturalSpawnerMixin",

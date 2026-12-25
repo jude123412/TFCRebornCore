@@ -1,0 +1,17 @@
+package com.tfcreborn.mixin.common.minecraft;
+
+import java.util.List;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionBrewing;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@Mixin(PotionBrewing.class)
+public interface PotionBrewingAccessor
+{
+    @Accessor("POTION_MIXES")
+    static List<PotionBrewing.Mix<Potion>> getPotionMixes()
+    {
+        throw new AssertionError();
+    }
+}

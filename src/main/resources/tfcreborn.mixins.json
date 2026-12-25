@@ -10,6 +10,7 @@
     "common.immersiveengineering.CokeOvenLogicMixin",
     "common.immersiveengineering.CokeOvenRecipeCategoryMixin",
     "common.minecraft.NaturalSpawnerMixin",
+    "common.minecraft.PotionBrewingAccessor",
     "common.terrafirmacraft.TFCIngotPileSound",
     "common.terrafirmacraft.TFCIngotPlaceSound",
     "common.terrafirmacraft.TFCLeaveDecayLoot"

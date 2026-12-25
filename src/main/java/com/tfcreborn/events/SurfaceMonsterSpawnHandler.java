@@ -33,13 +33,7 @@ public final class SurfaceMonsterSpawnHandler
         final int simulationDistance = level.getServer().getPlayerList().getSimulationDistance();
         final double radius = Math.min(MAX_SPAWN_RADIUS, simulationDistance * 16.0D);
 
-        final Player player = level.getNearestPlayer(
-                pos.getX() + 0.5D,
-                pos.getY(),
-                pos.getZ() + 0.5D,
-                radius,
-                false
-        );
+        final Player player = level.getNearestPlayer(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, radius, false);
 
         if (player == null)
         {
@@ -51,22 +45,12 @@ public final class SurfaceMonsterSpawnHandler
             return false;
         }
 
-        final AABB area = new AABB(
-                player.getX() - radius,
-                level.getMinBuildHeight(),
-                player.getZ() - radius,
-                player.getX() + radius,
-                level.getMaxBuildHeight(),
-                player.getZ() + radius
-        );
+        final AABB area = new AABB(player.getX() - radius, level.getMinBuildHeight(), player.getZ() - radius, player.getX() + radius, level.getMaxBuildHeight(),
+                player.getZ() + radius);
 
-        final int surfaceMonsterCount = level.getEntitiesOfClass(
-                Mob.class,
-                area,
-                mob -> isSurfaceMonster(mob.getType())
-                        && !mob.isPersistenceRequired()
-                        && !mob.requiresCustomPersistence()
-        ).size();
+        final int surfaceMonsterCount = level
+                .getEntitiesOfClass(Mob.class, area, mob -> isSurfaceMonster(mob.getType()) && !mob.isPersistenceRequired() && !mob.requiresCustomPersistence())
+                .size();
 
         return surfaceMonsterCount < MAX_SURFACE_MONSTERS;
     }

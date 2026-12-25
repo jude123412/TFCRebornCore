@@ -11,9 +11,11 @@ plugins {
 // Spotless
 spotless {
     java {
+        target 'src/main/java/**/*.java'
+        eclipse().configFile('eclipse-formatter.xml')
+
         importOrder()
         removeUnusedImports()
-
         trimTrailingWhitespace()
         endWithNewline()
     }

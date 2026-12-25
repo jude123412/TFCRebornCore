@@ -26,16 +26,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class NaturalSpawnerMixin
 {
     @Unique
-    private static final ThreadLocal<Boolean> tfcreborn$surfacePass =
-            ThreadLocal.withInitial(() -> false);
+    private static final ThreadLocal<Boolean> tfcreborn$surfacePass = ThreadLocal.withInitial(() -> false);
 
-    @Redirect(
-            method = "createState",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/Entity;getClassification(Z)Lnet/minecraft/world/entity/MobCategory;"
-            )
-    )
+    @Redirect(method = "createState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getClassification(Z)Lnet/minecraft/world/entity/MobCategory;"))
     private static MobCategory tfcreborn$excludeSurfaceMonsters(Entity entity, boolean forSpawnCount)
     {
         if (SurfaceMonsterSpawnHandler.isSurfaceMonster(entity.getType()))
@@ -46,20 +39,9 @@ public abstract class NaturalSpawnerMixin
         return entity.getClassification(forSpawnCount);
     }
 
-    @Inject(
-            method = "mobsAt",
-            at = @At("RETURN"),
-            cancellable = true
-    )
-    private static void tfcreborn$filterSurfaceMonsters(
-            ServerLevel level,
-            StructureManager structureManager,
-            ChunkGenerator generator,
-            MobCategory category,
-            BlockPos pos,
-            Holder<Biome> biome,
-            CallbackInfoReturnable<WeightedRandomList<MobSpawnSettings.SpawnerData>> cir
-    )
+    @Inject(method = "mobsAt", at = @At("RETURN"), cancellable = true)
+    private static void tfcreborn$filterSurfaceMonsters(ServerLevel level, StructureManager structureManager, ChunkGenerator generator, MobCategory category,
+            BlockPos pos, Holder<Biome> biome, CallbackInfoReturnable<WeightedRandomList<MobSpawnSettings.SpawnerData>> cir)
     {
         if (category != MobCategory.MONSTER)
         {
@@ -68,30 +50,15 @@ public abstract class NaturalSpawnerMixin
 
         final boolean surfacePass = tfcreborn$surfacePass.get();
 
-        final List<MobSpawnSettings.SpawnerData> entries = cir.getReturnValue()
-                .unwrap()
-                .stream()
-                .filter(entry ->
-                        SurfaceMonsterSpawnHandler.isSurfaceMonster(entry.type) == surfacePass
-                )
-                .toList();
+        final List<MobSpawnSettings.SpawnerData> entries = cir.getReturnValue().unwrap().stream()
+                .filter(entry -> SurfaceMonsterSpawnHandler.isSurfaceMonster(entry.type) == surfacePass).toList();
 
         cir.setReturnValue(WeightedRandomList.create(entries));
     }
 
-    @Inject(
-            method = "spawnForChunk",
-            at = @At("TAIL")
-    )
-    private static void tfcreborn$spawnSurfaceMonsters(
-            ServerLevel level,
-            LevelChunk chunk,
-            NaturalSpawner.SpawnState spawnState,
-            boolean spawnFriendlies,
-            boolean spawnMonsters,
-            boolean forcedDespawn,
-            CallbackInfo ci
-    )
+    @Inject(method = "spawnForChunk", at = @At("TAIL"))
+    private static void tfcreborn$spawnSurfaceMonsters(ServerLevel level, LevelChunk chunk, NaturalSpawner.SpawnState spawnState, boolean spawnFriendlies,
+            boolean spawnMonsters, boolean forcedDespawn, CallbackInfo ci)
     {
         if (!spawnMonsters)
         {
@@ -102,18 +69,10 @@ public abstract class NaturalSpawnerMixin
 
         try
         {
-            NaturalSpawner.spawnCategoryForChunk(
-                    MobCategory.MONSTER,
-                    level,
-                    chunk,
-                    (entityType, pos, spawnChunk) ->
-                            SurfaceMonsterSpawnHandler.canSpawn(level, entityType, pos),
-                    (mob, spawnChunk) ->
-                    {
-                    }
-            );
-        }
-        finally
+            NaturalSpawner.spawnCategoryForChunk(MobCategory.MONSTER, level, chunk,
+                    (entityType, pos, spawnChunk) -> SurfaceMonsterSpawnHandler.canSpawn(level, entityType, pos), (mob, spawnChunk) -> {
+                    });
+        } finally
         {
             tfcreborn$surfacePass.remove();
         }

@@ -12,29 +12,18 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = TFCLeavesBlock.class)
-public abstract class TFCLeaveDecayLoot {
+public abstract class TFCLeaveDecayLoot
+{
 
-  @Inject(
-      method = "randomTick",
-      at =
-          @At(
-              value = "INVOKE",
-              target =
-                  "Lnet/minecraft/server/level/ServerLevel;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
-  private void tfcreborn$dropDecayLootRandomTick(
-      BlockState state, ServerLevel level, BlockPos pos, RandomSource rand, CallbackInfo ci) {
-    Block.dropResources(state, level, pos);
-  }
+    @Inject(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
+    private void tfcreborn$dropDecayLootRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand, CallbackInfo ci)
+    {
+        Block.dropResources(state, level, pos);
+    }
 
-  @Inject(
-      method = "tick",
-      at =
-          @At(
-              value = "INVOKE",
-              target =
-                  "Lnet/minecraft/server/level/ServerLevel;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
-  private void tfcreborn$dropDecayLootTick(
-      BlockState state, ServerLevel level, BlockPos pos, RandomSource rand, CallbackInfo ci) {
-    Block.dropResources(state, level, pos);
-  }
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
+    private void tfcreborn$dropDecayLootTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand, CallbackInfo ci)
+    {
+        Block.dropResources(state, level, pos);
+    }
 }

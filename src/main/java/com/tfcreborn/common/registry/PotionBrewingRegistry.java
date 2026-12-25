@@ -104,11 +104,6 @@ public final class PotionBrewingRegistry
         return Collections.unmodifiableMap(result);
     }
 
-    public static int getPotionColor(Potion p)
-    {
-        return PotionUtils.getColor(p);
-    }
-
     private static void addRecipe(Map<Potion, List<BrewingEntry>> recipes, Potion inputPotion, Potion outputPotion, Ingredient ingredient)
     {
         recipes.computeIfAbsent(outputPotion, key -> new ArrayList<>()).add(new BrewingEntry(inputPotion, outputPotion, ingredient));
